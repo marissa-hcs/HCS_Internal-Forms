@@ -64,6 +64,10 @@ Fill out the form once yourself, then check that:
 
 After you change `Code.gs`, go to **Deploy → Manage deployments**, click the pencil icon, set **Version** to *New version*, and click **Deploy**. The URL stays the same, so `config.js` doesn't need to change.
 
+### Making changes to the form
+
+`secret-santa/index.html` loads its files with a version number, such as `app.js?v=20261215a`. After you edit `app.js`, `styles.css`, `icons.js` or `config.js`, change that number in `index.html` (for example to `20261215b`). Browsers then fetch the new files right away instead of using a cached copy, which can otherwise last up to about 10 minutes.
+
 ### Notes
 
 - **Privacy:** the PDFs and the Sheet stay private in your Google Drive. Only you, and anyone you share them with, can open them. The **Open PDF** links work for anyone who has access to the folder.
