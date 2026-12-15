@@ -196,6 +196,15 @@ button[disabled] { opacity: .6; cursor: progress; }
 .status.err { color: var(--coral-dk); }
 .status a { color: var(--teal-dk); }
 
+/* ---------- Sent state ---------- */
+.card.submitted .choice span { cursor: default; }
+.card.submitted .choice:hover span { border-color: #E8DCD3; }
+.card.submitted .choice input:checked + span { border-color: var(--coral); }
+.card.submitted .fav-box:focus-within, .card.submitted .spec-box:focus-within { box-shadow: none; }
+.card.submitted .count { display: none; }
+.card.submitted button[type=submit] { opacity: 1; cursor: default; background: var(--coral); box-shadow: 0 5px 0 var(--coral-dk); }
+.status { font-size: 16px; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 700px) {
   :root { --deco: 40px; }

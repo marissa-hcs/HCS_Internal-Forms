@@ -291,6 +291,19 @@
 
   const slug = (s) => s.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'Guest';
 
+  /* ---------- After a successful send: keep answers visible, prevent duplicates ---------- */
+  function lockForm() {
+    const form = $('#ssForm');
+    form.classList.add('submitted');
+    form.querySelectorAll('input, textarea').forEach((el) => {
+      if (el.type === 'radio') el.disabled = true;
+      else el.readOnly = true;
+    });
+    const btn = $('#submitBtn');
+    btn.textContent = 'Sent!';
+    btn.disabled = true;
+  }
+
   /* ---------- Submit ---------- */
   function setStatus(html, isErr) {
     const el = $('#status');
@@ -328,14 +341,12 @@
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || 'Unknown error');
       setStatus(`Delivered to the North Pole! Thank you, ${esc(answers.name)}. Santa and his elves are already working on finding you something you'll love.`);
-      $('#ssForm').reset();
-      refreshCounts();
-      regrowAll();
+      lockForm();
     } catch (err) {
       console.error(err);
       setStatus('Something went wrong sending your answers. Please try again in a moment.', true);
     } finally {
-      btn.disabled = false;
+      if (!$('#ssForm').classList.contains('submitted')) btn.disabled = false;
     }
   }
 
