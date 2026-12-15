@@ -327,7 +327,7 @@
       });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || 'Unknown error');
-      setStatus(`Thank you, ${esc(answers.name)}! Your answers are on their way to your Secret Santa.`);
+      setStatus(`Delivered to the North Pole! Thank you, ${esc(answers.name)}. Santa and his elves are already working on finding you something you'll love.`);
       $('#ssForm').reset();
       refreshCounts();
       regrowAll();
