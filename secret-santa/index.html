@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa Questionnaire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <form class="card" id="ssForm" novalidate>
+      <div class="deco" aria-hidden="true"></div>
+      <div class="card-inner">
+
+        <header class="title-block">
+          <h1>
+            <span class="t-top">Secret <span class="santa">Santa<img class="hat" alt=""></span></span>
+            <span class="t-script">questionnaire</span>
+          </h1>
+          <div class="intro" id="intro"></div>
+          <label class="name-pill">
+            <span>Name:</span>
+            <input id="name" name="name" required autocomplete="name" placeholder="Your name" maxlength="60">
+            <span class="count" data-for="name"></span>
+          </label>
+          <!-- Honeypot: hidden from people, catches spam bots -->
+          <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off">
+        </header>
+
+        <section class="block">
+          <h2 class="sec-title"><span class="spk"></span>Favorites<span class="spk"></span></h2>
+          <div class="fav-grid" id="favGrid"></div>
+        </section>
+
+        <div class="two-col">
+          <section class="block tot">
+            <h2 class="sec-title">This <em>or</em> That</h2>
+            <ul class="tot-list" id="totList"></ul>
+          </section>
+          <section class="block spec">
+            <h2 class="sec-title">Specifics</h2>
+            <div class="spec-list" id="specList"></div>
+          </section>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn">Send to Santa</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Off-screen sheet that becomes the PDF -->
+  <div id="pdfStage" aria-hidden="true"><div id="pdfSheet" class="sheet"></div></div>
+
+  <script src="config.js"></script>
+  <script src="lib/html2pdf.bundle.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
