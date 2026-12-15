@@ -289,13 +289,6 @@
     return uri.slice(uri.indexOf('base64,') + 7);
   }
 
-  function b64ToUrl(b64) {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-  }
-
   const slug = (s) => s.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'Guest';
 
   /* ---------- Submit ---------- */
@@ -320,11 +313,10 @@
       setStatus('Wrapping up your PDF…');
       const pdfBase64 = await makePdf(answers);
       const pdfName = `Secret Santa - ${slug(answers.name)}.pdf`;
-      const dl = `<a href="${b64ToUrl(pdfBase64)}" download="${esc(pdfName)}">Download your copy</a>`;
 
       const url = (window.SS_CONFIG && window.SS_CONFIG.SCRIPT_URL || '').trim();
       if (!url) {
-        setStatus(`Demo mode: nothing was logged (add your script URL in config.js). ${dl}`);
+        setStatus('Demo mode: nothing was saved (add your script URL in config.js).');
         return;
       }
       setStatus('Sending to the North Pole…');
@@ -335,7 +327,7 @@
       });
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || 'Unknown error');
-      setStatus(`Thank you, ${esc(answers.name)}! Your answers are in. ${dl}`);
+      setStatus(`Thank you, ${esc(answers.name)}! Your answers are on their way to your Secret Santa.`);
       $('#ssForm').reset();
       refreshCounts();
       regrowAll();

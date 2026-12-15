@@ -16,7 +16,7 @@ Internal forms hosted free on **GitHub Pages**. Each form lives in its own folde
 2. Their browser makes a PDF copy of the answers, using the same design as the form.
 3. The form sends the answers and the PDF to a Google Apps Script attached to your Google Sheet.
 4. The script saves the PDF to a Drive folder and adds a row to the **Responses** tab. The last column of the row holds an **Open PDF** link.
-5. The person who filled out the form gets a **Download your copy** link for their own PDF.
+5. The person who filled out the form sees a thank-you message. They don't get a copy of the PDF, which is meant for their Secret Santa.
 
 ### Step 1 – Set up the Google Sheet (about 5 minutes)
 
@@ -46,7 +46,7 @@ window.SS_CONFIG = {
 
 You can change `EXCHANGE_DATE` and `GIFT_BUDGET` here at any time. The new values show on both the form and the PDF.
 
-> If `SCRIPT_URL` is empty, the form runs in **demo mode**: it makes the PDF but doesn't save anything.
+> If `SCRIPT_URL` is empty, the form runs in **demo mode**: nothing is saved.
 
 ### Step 3 – Turn on GitHub Pages
 
